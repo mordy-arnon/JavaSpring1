@@ -17,9 +17,8 @@ public class Quiz {
     
     private String description;
     
-    @ManyToOne
-    @JoinColumn(name = "creator_id")
-    private User creator;
+    @Column(name = "owner_id", nullable = false)
+    private Long ownerId;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -32,10 +31,10 @@ public class Quiz {
     
     protected Quiz() {}
     
-    public Quiz(String title, String description, User creator) {
+    public Quiz(String title, String description, Long ownerId) {
         this.title = title;
         this.description = description;
-        this.creator = creator;
+        this.ownerId = ownerId;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
@@ -70,12 +69,12 @@ public class Quiz {
         this.description = description;
     }
     
-    public User getCreator() {
-        return creator;
+    public Long getOwnerId() {
+        return ownerId;
     }
     
-    public void setCreator(User creator) {
-        this.creator = creator;
+    public void setOwnerId(Long ownerId) {
+        this.ownerId = ownerId;
     }
     
     // Transient field for questions (not persisted, populated by service layer)
@@ -120,6 +119,7 @@ public class Quiz {
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
+                ", ownerId=" + ownerId +
                 ", createdAt=" + createdAt +
                 ", isActive=" + isActive +
                 '}';

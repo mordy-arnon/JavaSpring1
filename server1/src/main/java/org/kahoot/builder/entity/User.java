@@ -28,7 +28,7 @@ public class User {
     @Column(name = "games_played")
     private int gamesPlayed = 0;
     
-    public User() {}
+    protected User() {}
     
     public User(String username, String email, String password, String firstName, String lastName) {
         this.username = username;
